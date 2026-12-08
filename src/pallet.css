@@ -18,3 +18,6 @@
 .product-promotions{display:contents}
 @media(max-width:680px){.product-promotions{position:fixed;display:flex;flex-direction:column;align-items:flex-end;gap:8px;right:8px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:8;width:min(160px,calc(100vw - 16px));animation:ev-drift-mobile 6s ease-in-out infinite}.product-promotions:empty{display:none}.product-promotions:hover,.product-promotions:focus-within{animation-play-state:paused}.product-promotions .ev-floating.promo-ev,.product-promotions .ev-floating.pallet-floating{position:relative;inset:auto;width:100%;margin:0;animation:none;transform:none;will-change:auto;flex:none}}
 @media(max-width:680px) and (prefers-reduced-motion:reduce){.product-promotions{animation:none}}
+
+/* Improve hero heading readability without changing body typography. */
+.pallet-page .pallet-hero h1{letter-spacing:0;word-spacing:.10em;line-height:1.2}.pallet-page .pallet-hero h2{letter-spacing:0;word-spacing:.055em;line-height:1.3}

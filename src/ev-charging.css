@@ -10,12 +10,12 @@
 .ev-grid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#faf7f2}
 .ev-grid h3{font-size:18px;margin:0;padding:16px;color:#23322d;font-weight:700}
 .ev-inquiry button{border:0;cursor:pointer}
-.ev-floating{position:fixed;right:16px;bottom:22px;width:clamp(220px,24vw,340px);z-index:8;border-radius:12px;background:#faf7f2;box-shadow:0 8px 28px #26332e30;border:1px solid #e9dfd0}
+.ev-floating{position:fixed;right:16px;bottom:22px;width:clamp(220px,26vw,360px);z-index:8;border-radius:12px;background:#faf7f2;box-shadow:0 8px 28px #26332e30;border:1px solid #e9dfd0}
 .ev-floating a{display:block;border-radius:12px;overflow:hidden}
 .ev-floating img{display:block;width:100%;height:auto}
 .ev-floating button{position:absolute;right:5px;top:5px;display:grid;place-items:center;width:26px;height:26px;border:1px solid #ded6ca;border-radius:50%;background:#fff;color:#23322d;cursor:pointer}
 .ev-floating a:hover{outline:2px solid #d97706}
-@media(max-width:680px){.ev-hero,.ev-inquiry,.ev-products{padding:24px 16px}.ev-grid{gap:12px}.ev-grid h3{font-size:15px;padding:10px}.ev-floating{width:min(190px,48vw);right:8px;bottom:14px}}
+@media(max-width:680px){.ev-hero,.ev-inquiry,.ev-products{padding:24px 16px}.ev-grid{gap:12px}.ev-grid h3{font-size:15px;padding:10px}.ev-floating{width:min(200px,48vw);right:8px;bottom:14px}}
 
 /* Visible, gentle drift in the right-hand area. */
 @keyframes ev-drift {

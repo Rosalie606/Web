@@ -21,7 +21,7 @@ jobs:
           test -s dist/index.html
           test -s dist/ev-charging/index.html
           test -s dist/mdi-molded-pallet/index.html
-          for f in hero floating single runner double flat chemical drums machinery packaging shipping warehouse water-poster surface-poster drop-poster vehicle-poster; do test -s "dist/pallet/$f.webp" || { echo "Missing pallet image: $f"; exit 1; }; done
+          for f in hero floating single-1200x1000-front single-1200x1000-back single-1200x1200-front single-1200x1200-back double-1100x1100-front double-1100x1100-back flat-1200x1000-front flat-1200x1000-back perimeter-1100x1100-front perimeter-1100x1100-back detail-surface detail-feet detail-fork detail-stack mdi-moisture chemical drums machinery packaging shipping warehouse water-poster surface-poster drop-poster vehicle-poster; do test -s "dist/pallet/$f.webp" || { echo "Missing pallet image: $f"; exit 1; }; done
           for f in water surface drop vehicle; do test -s "dist/pallet/$f.mp4" || { echo "Missing pallet video: $f"; exit 1; }; done
       - uses: actions/upload-artifact@v4
         with:

@@ -1,6 +1,9 @@
 import { useState, type FormEvent } from 'react';
-import { EVCharging, EVFloating, evProducts } from './EVCharging';
+import { EVCharging, evProducts } from './EVCharging';
 import './ev-charging.css';
+import { PalletPage, ProductPromotions, palletProducts } from './PalletPage';
+import './pallet.css';
+const isPalletPage = /^\/mdi-molded-pallet\/?$/.test(window.location.pathname);
 
 const isEVPage = /^\/ev-charging\/?$/.test(window.location.pathname);
 import {
@@ -94,8 +97,9 @@ function App() {
         },
         body: JSON.stringify({
           access_key: '0f79f0ca-c0a7-4601-bc41-192bfef3cb72',
-          subject: isEVPage ? 'EV Charging Inquiry from RoscoreX Website' : 'New Inquiry from RoscoreX Website',
-          ...(isEVPage ? { company: formData.get('company') } : {}),
+          subject: isPalletPage ? 'MDI Pallet Inquiry from RoscoreX Website' : isEVPage ? 'EV Charging Inquiry from RoscoreX Website' : 'New Inquiry from RoscoreX Website',
+          ...((isEVPage || isPalletPage) ? { company: formData.get('company') } : {}),
+          ...(isPalletPage ? { inquiry_type: formData.get('inquiry_type'), country: formData.get('country'), dimensions: formData.get('dimensions'), quantity: formData.get('quantity'), application: formData.get('application') } : {}),
           name: formData.get('name'),
           email: formData.get('email'),
           message: formData.get('requirements'),
@@ -123,7 +127,7 @@ function App() {
   return (
     <div className="site-shell">
              <header className="site-header">
-        <a className="brand" href={isEVPage ? "/" : "#top"} aria-label="RoscoreX home">
+        <a className="brand" href={isEVPage || isPalletPage ? "/" : "#top"} aria-label="RoscoreX home">
           <img className="brand-image" src="/roscorex-logo.svg" alt="RoscoreX — Your China Partner on the Ground" />
         </a>
         <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">
@@ -135,7 +139,7 @@ function App() {
       </header>
 
       <main id="top">
-        {isEVPage ? <EVCharging onInquiry={() => { setSelectedServices([]); setSubmissionStatus('idle'); setIsModalOpen(true); }} /> : <>
+        {isEVPage ? <EVCharging onInquiry={() => { setSelectedServices([]); setSubmissionStatus('idle'); setIsModalOpen(true); }} /> : isPalletPage ? <PalletPage onInquiry={handlePathClick} /> : <>
         <section className="hero-section">
           <div className="hero-copy">
             <p className="eyebrow">ROSCOREX · YOUR CHINA PARTNER</p>
@@ -289,7 +293,7 @@ function App() {
 
         </>}
         {message && <div className="toast" role="status"><Sparkles size={16} /> {message}</div>}
-        {!isEVPage && <EVFloating />}
+        {!isEVPage && !isPalletPage && <ProductPromotions />}
         <section className="contact-strip" id="contact">
   <div>
     <p className="section-kicker">READY TO MOVE FORWARD?</p>
@@ -322,7 +326,7 @@ function App() {
                 <X size={20} />
               </button>
               <p className="section-kicker">LET’S TALK</p>
-              <h2 id="consultation-title">{isEVPage ? 'Tell us what you need.' : 'Tell us how we can help.'}</h2>
+              <h2 id="consultation-title">{isPalletPage ? 'Let’s discuss your pallet requirements.' : isEVPage ? 'Tell us what you need.' : 'Tell us how we can help.'}</h2>
               <p className="modal-intro">Share a few details and our China-based team will get back to you with a practical next step.</p>
 
               {submissionStatus === 'success' ? (
@@ -334,9 +338,9 @@ function App() {
               ) : (
                 <form className="consultation-form" onSubmit={handleConsultationSubmit}>
                 <fieldset className="service-options">
-                  <legend>{isEVPage ? 'Which products are you interested in?' : 'What can we help with?'}</legend>
+                  <legend>{isEVPage || isPalletPage ? 'Which products are you interested in?' : 'What can we help with?'}</legend>
                   <div className="service-option-list">
-                    {(isEVPage ? evProducts.map(p => ({action:p.title})) : paths).map(({ action }) => (
+                    {(isPalletPage ? palletProducts.map(p => ({action:p.title})).concat([{action:'Not sure yet'}]) : isEVPage ? evProducts.map(p => ({action:p.title})) : paths).map(({ action }) => (
                       <label className="service-option" key={action}>
                         <input
                           type="checkbox"
@@ -359,10 +363,11 @@ function App() {
                     <input type="email" name="email" placeholder="you@company.com" required />
                   </label>
                 </div>
-                {isEVPage && <label className="form-field"><span>Company (optional)</span><input name="company" type="text" placeholder="Your company name" /></label>}
+                {(isEVPage || isPalletPage) && <label className="form-field"><span>Company (optional)</span><input name="company" type="text" placeholder="Your company name" /></label>}
+                {isPalletPage && <><label className="form-field"><span>Inquiry type</span><select name="inquiry_type" defaultValue={selectedServices.includes('Explore Partnership') ? 'Partnership' : 'Quotation'}><option>Quotation</option><option>Partnership</option><option>Technical information</option></select></label><div className="form-field-grid"><label className="form-field"><span>Country / Market</span><input name="country" required /></label><label className="form-field"><span>Required dimensions (mm)</span><input name="dimensions" placeholder="1200 × 1000" /></label><label className="form-field"><span>Estimated quantity</span><input name="quantity" /></label><label className="form-field"><span>Application</span><input name="application" /></label></div></>}
                 <label className="form-field">
-                  <span>{isEVPage ? "Product Requirements" : "Project Requirements"}</span>
-                  <textarea name="requirements" rows={4} placeholder={isEVPage ? "Tell us about your products, market or project..." : "Tell us what you are planning or where you need support..."} required />
+                  <span>{isEVPage || isPalletPage ? "Product Requirements" : "Project Requirements"}</span>
+                  <textarea name="requirements" rows={4} placeholder={isPalletPage ? "Cargo weight, load requirements, destination port, delivery schedule..." : isEVPage ? "Tell us about your products, market or project..." : "Tell us what you are planning or where you need support..."} required />
                 </label>
                 {submissionStatus === 'error' && <p className="modal-error" role="alert">We couldn’t send your request right now. Please try again.</p>}
                 <button className="modal-submit" type="submit" disabled={submissionStatus === 'submitting'}>

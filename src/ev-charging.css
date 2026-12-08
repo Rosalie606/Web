@@ -17,19 +17,19 @@
 .ev-floating a:hover{outline:2px solid #d97706}
 @media(max-width:680px){.ev-hero,.ev-inquiry,.ev-products{padding:24px 16px}.ev-grid{gap:12px}.ev-grid h3{font-size:15px;padding:10px}.ev-floating{width:min(190px,48vw);right:8px;bottom:14px}}
 
-/* Gentle drifting motion; stop while the visitor interacts with the card. */
+/* Visible, gentle drift in the right-hand area. */
 @keyframes ev-drift {
-  0%,100% { transform: translate(0,0); }
-  25% { transform: translate(-16px,-22px); }
-  50% { transform: translate(-8px,-42px); }
-  75% { transform: translate(0,-18px); }
+  0%,100% { transform: translate3d(0,0,0); }
+  25% { transform: translate3d(-35px,-65px,0); }
+  50% { transform: translate3d(-12px,-150px,0); }
+  75% { transform: translate3d(0,-65px,0); }
 }
-.ev-floating { animation: ev-drift 9s ease-in-out infinite; }
+.ev-floating { animation: ev-drift 6s ease-in-out infinite; will-change: transform; }
 .ev-floating:hover,.ev-floating:focus-within { animation-play-state: paused; }
 @media (max-width:680px) {
   @keyframes ev-drift-mobile {
     0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+    50% { transform: translateY(-24px); }
   }
   .ev-floating { animation-name: ev-drift-mobile; }
 }

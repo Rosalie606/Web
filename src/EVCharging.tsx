@@ -56,7 +56,7 @@ export function EVCharging({ onInquiry }: { onInquiry: () => void }) {
       <p className="section-kicker"><a href="/">HOME</a> / EV CHARGING</p>
       <h1>The Right Charging Products for Your Needs.</h1>
       <p className="ev-subtitle">Your trusted partner for EV charging products from China.</p>
-      <img src="/ev/hero.webp" alt="Illustrative electric vehicle and EV charging equipment range" width="1672" height="621" fetchPriority="high" /><p className="ev-hero-illustration">Illustrative product visualization.</p>
+      <img src="/ev/hero.webp?v=20261208-v2" alt="Illustrative electric vehicle and EV charging equipment range" width="1672" height="621" fetchPriority="high" /><p className="ev-hero-illustration">Illustrative product visualization.</p>
     </section>
     <section className="ev-products" aria-labelledby="ev-products-title">
       <h2 id="ev-products-title">Our Products</h2>

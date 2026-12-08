@@ -65,6 +65,7 @@ const proofPoints = [
 ];
 
 function App() {
+  const [palletInquiryType, setPalletInquiryType] = useState("Quotation");
   const [menuOpen, setMenuOpen] = useState(false);
   const [message, setMessage] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -72,7 +73,8 @@ function App() {
   const [submissionStatus, setSubmissionStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
   const handlePathClick = (action: string) => {
-    setSelectedServices([action]);
+    setSelectedServices(action && action !== "Explore Partnership" ? [action] : []);
+    setPalletInquiryType(action === "Explore Partnership" ? "Partnership" : "Quotation");
     setSubmissionStatus('idle');
     setIsModalOpen(true);
   };
@@ -364,7 +366,7 @@ function App() {
                   </label>
                 </div>
                 {(isEVPage || isPalletPage) && <label className="form-field"><span>Company (optional)</span><input name="company" type="text" placeholder="Your company name" /></label>}
-                {isPalletPage && <><label className="form-field"><span>Inquiry type</span><select name="inquiry_type" defaultValue={selectedServices.includes('Explore Partnership') ? 'Partnership' : 'Quotation'}><option>Quotation</option><option>Partnership</option><option>Technical information</option></select></label><div className="form-field-grid"><label className="form-field"><span>Country / Market</span><input name="country" required /></label><label className="form-field"><span>Required dimensions (mm)</span><input name="dimensions" placeholder="1200 × 1000" /></label><label className="form-field"><span>Estimated quantity</span><input name="quantity" /></label><label className="form-field"><span>Application</span><input name="application" /></label></div></>}
+                {isPalletPage && <><label className="form-field"><span>Inquiry type</span><select name="inquiry_type" defaultValue={palletInquiryType}><option>Quotation</option><option>Partnership</option><option>Technical information</option></select></label><div className="form-field-grid"><label className="form-field"><span>Country / Market</span><input name="country" required /></label><label className="form-field"><span>Required dimensions (mm)</span><input name="dimensions" placeholder="1200 × 1000" /></label><label className="form-field"><span>Estimated quantity</span><input name="quantity" /></label><label className="form-field"><span>Application</span><input name="application" /></label></div></>}
                 <label className="form-field">
                   <span>{isEVPage || isPalletPage ? "Product Requirements" : "Project Requirements"}</span>
                   <textarea name="requirements" rows={4} placeholder={isPalletPage ? "Cargo weight, load requirements, destination port, delivery schedule..." : isEVPage ? "Tell us about your products, market or project..." : "Tell us what you are planning or where you need support..."} required />

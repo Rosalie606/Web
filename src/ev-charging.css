@@ -1,0 +1,18 @@
+.ev-hero,.ev-inquiry{background:#faf7f2;padding:38px 30px;color:#23322d}
+.ev-hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(30px,4vw,52px);line-height:1.15;letter-spacing:-.035em;margin:12px 0;font-weight:800}
+.ev-hero .section-kicker a{text-decoration:none;color:inherit}
+.ev-subtitle,.ev-inquiry p{color:#596962;line-height:1.6;margin:0 0 24px}
+.ev-hero img{display:block;width:100%;height:auto;border-radius:12px}
+.ev-products{padding:36px 30px 40px}
+.ev-products h2,.ev-inquiry h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;letter-spacing:-.02em;margin:0 0 20px;color:#23322d;font-weight:700}
+.ev-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ev-grid article{border:1px solid #ede8df;border-radius:12px;overflow:hidden;background:white}
+.ev-grid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#faf7f2}
+.ev-grid h3{font-size:18px;margin:0;padding:16px;color:#23322d;font-weight:700}
+.ev-inquiry button{border:0;cursor:pointer}
+.ev-floating{position:fixed;right:16px;bottom:22px;width:clamp(180px,20vw,280px);z-index:8;border-radius:12px;background:#faf7f2;box-shadow:0 8px 28px #26332e30;border:1px solid #e9dfd0}
+.ev-floating a{display:block;border-radius:12px;overflow:hidden}
+.ev-floating img{display:block;width:100%;height:auto}
+.ev-floating button{position:absolute;right:5px;top:5px;display:grid;place-items:center;width:26px;height:26px;border:1px solid #ded6ca;border-radius:50%;background:#fff;color:#23322d;cursor:pointer}
+.ev-floating a:hover{outline:2px solid #d97706}
+@media(max-width:680px){.ev-hero,.ev-inquiry,.ev-products{padding:24px 16px}.ev-grid{gap:12px}.ev-grid h3{font-size:15px;padding:10px}.ev-floating{width:168px;right:8px;bottom:10px}}

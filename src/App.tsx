@@ -1,4 +1,8 @@
 import { useState, type FormEvent } from 'react';
+import { EVCharging, EVFloating, evProducts } from './EVCharging';
+import './ev-charging.css';
+
+const isEVPage = /^\/ev-charging\/?$/.test(window.location.pathname);
 import {
   ArrowRight,
   Check,
@@ -90,7 +94,8 @@ function App() {
         },
         body: JSON.stringify({
           access_key: '0f79f0ca-c0a7-4601-bc41-192bfef3cb72',
-          subject: 'New Inquiry from RoscoreX Website',
+          subject: isEVPage ? 'EV Charging Inquiry from RoscoreX Website' : 'New Inquiry from RoscoreX Website',
+          ...(isEVPage ? { company: formData.get('company') } : {}),
           name: formData.get('name'),
           email: formData.get('email'),
           message: formData.get('requirements'),
@@ -98,7 +103,7 @@ function App() {
         }),
       });
 
-      if (!response.ok) {
+      if (!response.ok || !(await response.json()).success) {
         setSubmissionStatus('error');
         return;
       }
@@ -118,7 +123,7 @@ function App() {
   return (
     <div className="site-shell">
              <header className="site-header">
-        <a className="brand" href="#top" aria-label="RoscoreX home">
+        <a className="brand" href={isEVPage ? "/" : "#top"} aria-label="RoscoreX home">
           <img className="brand-image" src="/roscorex-logo.svg" alt="RoscoreX — Your China Partner on the Ground" />
         </a>
         <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">
@@ -130,6 +135,7 @@ function App() {
       </header>
 
       <main id="top">
+        {isEVPage ? <EVCharging onInquiry={() => { setSelectedServices([]); setSubmissionStatus('idle'); setIsModalOpen(true); }} /> : <>
         <section className="hero-section">
           <div className="hero-copy">
             <p className="eyebrow">ROSCOREX · YOUR CHINA PARTNER</p>
@@ -155,7 +161,7 @@ function App() {
           ))}
         </section>
 
-        {message && <div className="toast" role="status"><Sparkles size={16} /> {message}</div>}
+
 
         <section className="py-8 px-4 max-w-5xl mx-auto">
   <div style={{
@@ -281,6 +287,9 @@ function App() {
           </div>
         </section>
 
+        </>}
+        {message && <div className="toast" role="status"><Sparkles size={16} /> {message}</div>}
+        {!isEVPage && <EVFloating />}
         <section className="contact-strip" id="contact">
   <div>
     <p className="section-kicker">READY TO MOVE FORWARD?</p>
@@ -313,7 +322,7 @@ function App() {
                 <X size={20} />
               </button>
               <p className="section-kicker">LET’S TALK</p>
-              <h2 id="consultation-title">Tell us how we can help.</h2>
+              <h2 id="consultation-title">{isEVPage ? 'Tell us what you need.' : 'Tell us how we can help.'}</h2>
               <p className="modal-intro">Share a few details and our China-based team will get back to you with a practical next step.</p>
 
               {submissionStatus === 'success' ? (
@@ -325,9 +334,9 @@ function App() {
               ) : (
                 <form className="consultation-form" onSubmit={handleConsultationSubmit}>
                 <fieldset className="service-options">
-                  <legend>What can we help with?</legend>
+                  <legend>{isEVPage ? 'Which products are you interested in?' : 'What can we help with?'}</legend>
                   <div className="service-option-list">
-                    {paths.map(({ action }) => (
+                    {(isEVPage ? evProducts.map(p => ({action:p.title})) : paths).map(({ action }) => (
                       <label className="service-option" key={action}>
                         <input
                           type="checkbox"
@@ -350,9 +359,10 @@ function App() {
                     <input type="email" name="email" placeholder="you@company.com" required />
                   </label>
                 </div>
+                {isEVPage && <label className="form-field"><span>Company (optional)</span><input name="company" type="text" placeholder="Your company name" /></label>}
                 <label className="form-field">
-                  <span>Project Requirements</span>
-                  <textarea name="requirements" rows={4} placeholder="Tell us what you are planning or where you need support..." required />
+                  <span>{isEVPage ? "Product Requirements" : "Project Requirements"}</span>
+                  <textarea name="requirements" rows={4} placeholder={isEVPage ? "Tell us about your products, market or project..." : "Tell us what you are planning or where you need support..."} required />
                 </label>
                 {submissionStatus === 'error' && <p className="modal-error" role="alert">We couldn’t send your request right now. Please try again.</p>}
                 <button className="modal-submit" type="submit" disabled={submissionStatus === 'submitting'}>

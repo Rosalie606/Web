@@ -280,7 +280,7 @@ function App() {
           <p className="section-kicker">HOW WE WORK</p>
           <h2>A Simple, Proven Process</h2>
           <div className="process-grid">
-            {[['01', Search, 'Understand', 'We learn about your needs, products, and markets.'], ['02', Users, 'Source & Evaluate', 'We find the right suppliers and verify their capability.'], ['03', ShieldCheck, 'Verify & Inspect', 'We conduct audits and quality checks to reduce risk.'], ['04', Factory, 'Manage & Deliver', 'We handle production follow-up, coordination and logistics.'], ['05', Users, 'Support & Grow', 'We support ongoing operations and help you scale.']].map(([number, Icon, title, text]) => {
+            {([['01', Search, 'Understand', 'We learn about your needs, products, and markets.'], ['02', Users, 'Source & Evaluate', 'We find the right suppliers and verify their capability.'], ['03', ShieldCheck, 'Verify & Inspect', 'We conduct audits and quality checks to reduce risk.'], ['04', Factory, 'Manage & Deliver', 'We handle production follow-up, coordination and logistics.'], ['05', Users, 'Support & Grow', 'We support ongoing operations and help you scale.']] as const).map(([number, Icon, title, text]) => {
               const ProcessIcon = Icon as typeof Search;
                return <div className="process-step" key={number as string}><span className="step-number">{number}</span><div className="step-icon"><ProcessIcon size={25} /></div><h3 style={{ fontSize: '18px', fontWeight: '700' }}>{title}</h3><p style={{ fontSize: '14px', lineHeight: '1.5' }}>{text}</p></div>;
 })}
@@ -304,7 +304,7 @@ function App() {
     style={{
       display: 'inline-flex',
       alignItems: 'center',
-      justify: 'center',
+      justifyContent: 'center',
       gap: '15px',                /* 图标与文字之间的间隔 */
       padding: '14px 28px',       /* 上下 14px，左右 28px（让按钮变长） */
       backgroundColor: '#f28c28', /* 按钮底色，可在此处更换 HEX 颜色 */

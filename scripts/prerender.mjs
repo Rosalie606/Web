@@ -6,10 +6,10 @@ const origin = 'https://roscorex.com';
 const pages = [
   {
     path: '/',
-    title: 'China Sourcing & Supply Chain Services | RoscoreX',
+    title: 'China Sourcing & On-the-Ground Business Support | RoscoreX',
     description: 'RoscoreX helps overseas businesses find suppliers in China, coordinate procurement and quality checks, and attend Chinese trade shows through a local representative.',
     image: '/city-hero.webp',
-    content: 'China Sourcing &amp;',
+    content: 'Your China Partner',
   },
   {
     path: '/ev-charging/',

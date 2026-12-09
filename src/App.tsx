@@ -12,8 +12,6 @@ import {
   ChevronDown,
   Factory,
   Globe2,
-  Instagram,   // 👈 新增
-  Linkedin,    // 👈 新新增
   Mail,
   Menu,
   Search,
@@ -21,9 +19,14 @@ import {
   ShoppingCart,
   Sparkles,
   Users,
-  Video,       // 👈 新新增
   X,
 } from 'lucide-react';
+
+function SocialLinks({compact=false}:{compact?:boolean}) { return <div className={'ros-social-links'+(compact?' ros-social-compact':'')} aria-label="Connect with RoscoreX"><a href="https://www.linkedin.com/company/roscorex" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" style={{background:'#0077b5'}}><svg width="18" height="18" viewBox="0 0 24 24" fill="white">
+      <path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.989v-10.131c0-7.88-8.922-7.593-11.019-3.714v-2.155z"/>
+    </svg></a><a href="https://www.youtube.com/@RoscoreX_Industrial" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube" style={{background:'#FF0000'}}><svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+    </svg></a><a href="https://www.facebook.com/RoscoreXChina/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" style={{background:'#1877f2'}}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 24V13h4l.6-4H14V6.5c0-1.2.3-2 2-2h3V.9C18.5.6 17 .4 15.5.4 12 .4 9.8 2.5 9.8 6.2V9H6v4h3.8v11z"/></svg></a><a href="https://wa.me/8618268463758" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" style={{background:'#128c7e'}}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.4-.2-2.5.7.7-2.5-.3-.4A8 8 0 0 1 12 4z"/><path d="M8.5 7.2c-.5 0-1.5.6-1.5 2.1 0 2.4 2.8 5.7 6 7 2 .8 3.5.2 4-1 .2-.5.2-1 0-1.2l-2.6-1.2c-.3-.1-.5 0-.7.3l-.8 1c-1.6-.6-3.1-1.9-3.8-3.5l.8-.9c.2-.2.2-.5.1-.7l-1-2.3c-.1-.3-.3-.6-.5-.6z"/></svg></a></div> }
 
 type PathCard = {
   title: string;
@@ -204,65 +207,7 @@ function App() {
       REAL SINCERITY, OPEN COMMUNICATION, AND A HAPPY TEAM READY TO SUPPORT YOU.
     </p>
 
-    {/* 社交媒体入口 */}
-  {/* 完美统一风格的官方原色社媒图标入口 */}
-<div style={{ display: 'flex', justifyContent: 'center', gap: '16px', marginBottom: '28px', alignItems: 'center' }}>
-  
-  {/* YouTube (红底白标圆角方块) - 保持不变 */}
-  <a 
-    href="https://www.youtube.com/@RoscoreX_Industrial" 
-    target="_blank" 
-    rel="noopener noreferrer" 
-    title="YouTube"
-    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '36px', height: '36px', backgroundColor: '#FF0000', borderRadius: '8px', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }}
-  >
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
-      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-    </svg>
-  </a>
-
-  {/* LinkedIn (蓝底白标圆角方块) - 🔥 已为您更新为干净的纯色 SVG 代码🔥 */}
-  <a 
-    href="https://www.linkedin.com/company/roscorex" 
-    target="_blank" 
-    rel="noopener noreferrer" 
-    title="LinkedIn"
-    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '36px', height: '36px', backgroundColor: '#0077b5', borderRadius: '8px', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }}
-  >
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
-      <path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.989v-10.131c0-7.88-8.922-7.593-11.019-3.714v-2.155z"/>
-    </svg>
-  </a>
-
-  {/* Instagram (渐变色圆角方块) - 保持不变 */}
-  <a 
-    href="https://www.instagram.com/roscorex9" 
-    target="_blank" 
-    rel="noopener noreferrer" 
-    title="Instagram"
-    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '36px', height: '36px', background: 'radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)', borderRadius: '8px', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }}
-  >
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-    </svg>
-  </a>
-
-  {/* TikTok (黑底白标圆角方块) - 保持不变 */}
-  <a 
-    href="https://www.tiktok.com/@roscorex" 
-    target="_blank" 
-    rel="noopener noreferrer" 
-    title="TikTok"
-    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '36px', height: '36px', backgroundColor: '#000000', borderRadius: '8px', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }}
-  >
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
-      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-    </svg>
-  </a>
-
-</div>
+    <SocialLinks />
 
     <div>
       <span style={{
@@ -390,30 +335,7 @@ function App() {
         <div className="footer-right">
           <span className="footer-tagline">Your China Partner on the Ground</span>
           <a className="footer-email" href="mailto:info@roscorex.com">info@roscorex.com</a>
-          <div style={{ display: 'flex', gap: '10px', marginTop: '10px' }}>
-            <a href="https://www.youtube.com/@RoscoreX_Industrial" target="_blank" rel="noopener noreferrer" title="YouTube" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '32px', height: '32px', backgroundColor: '#FF0000', borderRadius: '7px', transition: 'transform .2s ease' }}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
-                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-              </svg>
-            </a>
-            <a href="https://www.linkedin.com/company/roscorex" target="_blank" rel="noopener noreferrer" title="LinkedIn" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '32px', height: '32px', backgroundColor: '#0077b5', borderRadius: '7px', transition: 'transform .2s ease' }}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
-                <path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.989v-10.131c0-7.88-8.922-7.593-11.019-3.714v-2.155z"/>
-              </svg>
-            </a>
-            <a href="https://www.instagram.com/roscorex9" target="_blank" rel="noopener noreferrer" title="Instagram" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '32px', height: '32px', background: 'radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)', borderRadius: '7px', transition: 'transform .2s ease' }}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-              </svg>
-            </a>
-            <a href="https://www.tiktok.com/@roscorex" target="_blank" rel="noopener noreferrer" title="TikTok" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '32px', height: '32px', backgroundColor: '#000000', borderRadius: '7px', transition: 'transform .2s ease' }}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
-                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-              </svg>
-            </a>
-          </div>
+          <SocialLinks compact />
         </div>
       </footer>
     </div>

@@ -117,7 +117,7 @@ export function EVCharging({ onInquiry }: { onInquiry: () => void }) {
     <section className="ev-inquiry">
       <h2>Tell Us What You Need.</h2>
       <p>Whether you are sourcing charging products for your market or looking for equipment for a specific project, we are here to help.</p>
-      <button className="contact-button" type="button" onClick={onInquiry}>Send Your Inquiry <ArrowRight size={16}/></button>
+      <button className="contact-button" type="button" onClick={onInquiry}>Send Your Inquiry <ArrowRight size={16}/></button><a className="ros-whatsapp-contact" href="https://wa.me/8618268463758?text=Hello%20RoscoreX%2C%20I%20am%20interested%20in%20EV%20charging%20products." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.4-.2-2.5.7.7-2.5-.3-.4A8 8 0 0 1 12 4z"/><path d="M8.5 7.2c-.5 0-1.5.6-1.5 2.1 0 2.4 2.8 5.7 6 7 2 .8 3.5.2 4-1 .2-.5.2-1 0-1.2l-2.6-1.2c-.3-.1-.5 0-.7.3l-.8 1c-1.6-.6-3.1-1.9-3.8-3.5l.8-.9c.2-.2.2-.5.1-.7l-1-2.3c-.1-.3-.3-.6-.5-.6z"/></svg> Chat with Us on WhatsApp</a>
     </section>
   </>;
 }

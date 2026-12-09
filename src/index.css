@@ -130,6 +130,10 @@ blockquote cite { color: #d17d19; font-style: normal; font-size: 11px; }
 
 .process-section { max-width: 1180px; margin: 0 auto; padding: 44px 30px 49px; background: #fffbf6; }
 .process-section h2 { font-size: 23px; letter-spacing: -.8px; margin: 0 0 25px; }
+.sourcing-examples h2 { margin-bottom: 12px; }
+.sourcing-examples h3 { font-size: 17px; margin: 24px 0 8px; }
+.sourcing-examples ul { display: grid; gap: 6px; margin: 12px 0 0; padding-left: 20px; list-style: disc; }
+.sourcing-examples a { text-decoration: underline; text-underline-offset: 3px; }
 .process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
 .process-step { position: relative; text-align: center; border-right: 1px solid #e7dfd5; padding: 0 13px; }
 .process-step:last-child { border-right: 0; }

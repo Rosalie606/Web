@@ -34,14 +34,14 @@ type PathCard = {
 const paths: PathCard[] = [
   {
     title: 'I want to source\nfrom China.',
-    description: 'Find the right suppliers, verify factories, manage quality and procurement.',
+    description: 'Share what you need to buy. We help find and assess suppliers in China, coordinate quality checks, and follow up on procurement.',
     action: 'Explore Sourcing',
     tone: 'green',
     icon: ShoppingCart,
   },
   {
     title: 'I need someone\non the ground\nin China.',
-    description: 'Get reliable local support for factories, suppliers,exhibition and business operations.',
+    description: 'We can attend trade shows in China on your behalf, meet suppliers, and support factory visits and local business operations.',
     action: 'Explore Local Support',
     tone: 'blue',
     icon: Users,
@@ -140,8 +140,8 @@ function App({ pathname }: { pathname: string }) {
         <section className="hero-section">
           <div className="hero-copy">
             <p className="eyebrow">ROSCOREX · YOUR CHINA PARTNER</p>
-            <h1 style={{ wordSpacing: '0.15em' }}>Your China Partner<br /><em>on the Ground</em></h1>
-            <p className="hero-subtitle">Your business in China without<br className="desktop-break" /> building a team in China</p>
+            <h1>China Sourcing &amp;<br /><em>Supply Chain Services</em></h1>
+            <p className="hero-subtitle">RoscoreX helps overseas businesses find products and suppliers in China, coordinate procurement, and attend Chinese trade shows through a local representative.</p>
           </div>
           <div className="hero-city" aria-hidden="true" />
         </section>
@@ -230,6 +230,16 @@ function App({ pathname }: { pathname: string }) {
           </div>
         </section>
 
+        <section className="process-section sourcing-examples" aria-labelledby="sourcing-examples-title">
+          <h2 id="sourcing-examples-title">Product Sourcing Examples</h2>
+          <p>Explore EV charging products and molded pallets as examples of what we can source. For a different product, share your specifications or target market with our team.</p>
+          <ul>
+            <li><a href="/ev-charging/">EV charging connectors, chargers and adapters</a></li>
+            <li><a href="/mdi-molded-pallet/">MDI molded wood pallets</a></li>
+          </ul>
+          <h3>Can RoscoreX attend a trade show for my company?</h3>
+          <p>Yes. Tell us the event, dates, products and suppliers you want to explore. We can discuss representing your company at the event and following up with suppliers in China.</p>
+        </section>
         </>}
         {message && <div className="toast" role="status"><Sparkles size={16} /> {message}</div>}
         {!isEVPage && !isPalletPage && <ProductPromotions />}

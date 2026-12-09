@@ -6,10 +6,10 @@ const origin = 'https://roscorex.com';
 const pages = [
   {
     path: '/',
-    title: 'China Sourcing & On-the-Ground Business Support | RoscoreX',
-    description: 'RoscoreX helps international businesses source from China, assess suppliers, coordinate quality checks and manage local manufacturing projects.',
+    title: 'China Sourcing & Supply Chain Services | RoscoreX',
+    description: 'RoscoreX helps overseas businesses find suppliers in China, coordinate procurement and quality checks, and attend Chinese trade shows through a local representative.',
     image: '/city-hero.webp',
-    content: 'Your China Partner',
+    content: 'China Sourcing &amp;',
   },
   {
     path: '/ev-charging/',
@@ -38,6 +38,15 @@ function pageMetadata(page) {
   const description = escapeAttribute(page.description);
   const url = origin + page.path;
   const image = origin + page.image;
+  const organization = page.path === '/' ? JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': origin + '/#organization',
+    name: 'RoscoreX',
+    url: origin + '/',
+    email: 'info@roscorex.com',
+    description: page.description,
+  }).replaceAll('<', '\\u003c') : null;
   return [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}">`,
@@ -50,7 +59,8 @@ function pageMetadata(page) {
     `<meta property="og:image" content="${image}">`,
     '<meta name="twitter:card" content="summary_large_image">',
     `<meta name="twitter:image" content="${image}">`,
-  ].join('\n    ');
+    organization && `<script type="application/ld+json">${organization}</script>`,
+  ].filter(Boolean).join('\n    ');
 }
 
 await Promise.all(

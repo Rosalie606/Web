@@ -1,0 +1,30 @@
+name: EV product specifications validation
+on:
+  push:
+    branches: ['feature/ev-product-specifications']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Verify pages and application images
+        run: |
+          test -s dist/index.html
+          test -s dist/ev/accessories-v2.webp
+          test -s dist/ev-charging/index.html
+          test -s dist/mdi-molded-pallet/index.html
+          for f in portable underground villa commercial fleet solar; do test -s "dist/ev/application-$f.webp" || { echo "Missing application image: $f"; exit 1; }; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ev-specifications-website-preview
+          path: dist
+          retention-days: 7

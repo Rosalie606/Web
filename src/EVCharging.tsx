@@ -4,7 +4,7 @@ export const evProducts = [
   { title: 'AC Chargers', image: 'ac.webp' },
   { title: 'DC Chargers', image: 'dc.webp' },
   { title: 'Portable Chargers', image: 'portable.webp' },
-  { title: 'Cables & Adapters', image: 'accessories.webp' },
+  { title: 'Cables & Adapters', image: 'accessories-v2.webp' },
 ];
 const chargingApplications = [
  ['portable','Portable EV charging in a private driveway'],
@@ -50,6 +50,51 @@ function EVCalculators(){
  <small>Assumes near-unity power factor and balanced three-phase loading. Does not determine safe circuit ratings.</small></article>
  </div><p className="ev-disclaimer"><strong>Calculation Disclaimer.</strong> These calculators provide theoretical estimates for reference only. Actual results may vary due to charging efficiency, vehicle limitations, electrical supply and environmental conditions. Results should not replace professional electrical design, installation assessments or equipment selection verification.</p></section>
 }
+
+const acSpecifications = [
+ ['3.5 kW','220 V','Single-phase','16 A'],
+ ['7 kW','220 V','Single-phase','32 A'],
+ ['11 kW','380 V','Three-phase','16 A'],
+ ['22 kW','380 V','Three-phase','32 A']
+];
+const dcSpecifications = [
+ {title:'Integrated DC Charging Stations',range:'20–480 kW',ratings:[20,30,80,120,160,180,240,360,400,480]},
+ {title:'Multi-Gun DC Charging Systems (4 Connectors)',range:'160–400 kW',ratings:[160,180,360,400]},
+ {title:'High-Power Charging Systems with Transformer',range:'360–2,000 kW',ratings:[360,480,640,720,800,960,1200,1400,1600,1800,2000]}
+];
+const acConnectors=['Type 1 (SAE J1772)','Type 2','GB/T AC','Tesla / NACS'];
+const dcConnectors=['CCS1','CCS2','GB/T DC','CHAdeMO','NACS'];
+const acAdapters=['Type 2 – NACS','Type 2 – J1772','Type 2 – GB/T','J1772 – Type 2','J1772 – GB/T','J1772 – NACS','NACS – J1772','NACS – GB/T'];
+const dcAdapters=['CCS1 – CCS2','CCS2 – CCS1','CCS1 – NACS','NACS – CCS1','CCS2 – NACS','NACS – CCS2','CCS2 – CHAdeMO','CCS1 – CHAdeMO','CCS2 – GB/T','GB/T – NACS'];
+function SpecOptions({items}:{items:string[]}){return <ul className="ev-spec-options">{items.map(item=><li key={item}>{item}</li>)}</ul>}
+function ProductSpecifications({category,onInquiry}:{category:string;onInquiry:()=>void}){
+ const isPortable=category==='Portable Chargers';
+ return <div className="ev-spec-content">
+ {(category==='AC Chargers'||isPortable)?<>
+ <h4>Power &amp; Electrical Specifications</h4>
+ <div className="ev-spec-table-wrap"><table><thead><tr><th scope="col">Rated Power</th><th scope="col">Voltage</th><th scope="col">Power Supply</th><th scope="col">Current per Phase</th></tr></thead><tbody>{acSpecifications.map(row=><tr key={row[0]}>{row.map((cell,j)=><td key={j}>{cell}</td>)}</tr>)}</tbody></table></div>
+ <h4>Vehicle Connector Options</h4><SpecOptions items={acConnectors}/>
+ {isPortable?<><h4>Supply Plug Options</h4><p>Supply plugs must match the local outlet standard, voltage, current and phase requirements. Use only suitable electrical outlets and circuits.</p></>:<><h4>Installation Options</h4><SpecOptions items={['Wall-mounted','Floor-standing (subject to model and mounting configuration)']}/></>}
+ <p className="ev-spec-note">Nominal power classifications and typical supply specifications from the product range. Actual power varies with supply voltage and equipment configuration. Connector availability, Tesla / NACS standard, 400 V supply support and individual power combinations must be confirmed for each model and destination market.</p>
+ </>:category==='DC Chargers'?<>
+ {dcSpecifications.map(group=><div className="ev-spec-power-group" key={group.title}><h4>{group.title}</h4><p className="ev-spec-range">{group.range}</p><SpecOptions items={group.ratings.map(n=>n.toLocaleString('en-US')+' kW')}/></div>)}
+ <h4>DC Connector Options</h4><SpecOptions items={dcConnectors}/>
+ <p className="ev-spec-note">Power ratings refer to nominal charger or total system capacity. Integrated or split configuration, transformer requirements, individual connector output, connector availability and simultaneous charging capacity must be confirmed for each project.</p>
+ </>:<>
+ <h4>EV Charging Cables</h4><SpecOptions items={['Type 2 – Type 2','Type 2 – Type 1 (SAE J1772)']}/>
+ <h4>AC Charging Adapters</h4><SpecOptions items={acAdapters}/>
+ <h4>DC Charging Adapters</h4><SpecOptions items={dcAdapters}/>
+ <h4>Specialized Adapters</h4><SpecOptions items={['V2L Adapter (Vehicle-to-Load)']}/>
+ <p className="ev-spec-note">Listed adapter combinations are indicative catalog references, not a guarantee of compatibility or charging direction. Confirm the charging-station end, vehicle end, AC/DC functionality, communication compatibility, voltage, current and vehicle support for the exact model. V2L requires a compatible vehicle.</p>
+ </>}
+ <button type="button" className="ev-spec-inquiry" onClick={onInquiry}>Request Specifications &amp; Quote <ArrowRight size={16}/></button>
+ </div>
+}
+function EVProductGrid({onInquiry}:{onInquiry:()=>void}){
+ const [expanded,setExpanded]=useState<string|null>(null);
+ return <><div className="ev-grid ev-spec-grid">{[0,2].map(start=><div className="ev-spec-row" key={start}>{evProducts.slice(start,start+2).map(product=>{const isOpen=expanded===product.title;const id='ev-spec-'+product.image.replace('.webp','');return <article className="ev-spec-card" key={product.title}><img src={'/ev/'+product.image} alt={product.title+' — illustrative product visualization'} width="1000" height="750" loading="lazy"/><h3>{product.title}</h3><button type="button" className="ev-spec-toggle" aria-expanded={isOpen} aria-controls={id} onClick={()=>setExpanded(isOpen?null:product.title)}>{isOpen?'Hide Specifications':'View Specifications'}<ChevronDown size={17} aria-hidden="true"/></button><div id={id} className="ev-spec-mobile" hidden={!isOpen}>{isOpen&&<ProductSpecifications category={product.title} onInquiry={onInquiry}/>}</div></article>})}{evProducts.slice(start,start+2).some(product=>product.title===expanded)&&<div className="ev-spec-desktop"><h3>{expanded} — Specifications</h3><ProductSpecifications category={expanded!} onInquiry={onInquiry}/></div>}</div>)}</div><p className="ev-illustration-note">Illustrative product visualizations. Confirm exact product appearance and specifications before ordering.</p></>
+}
+
 export function EVCharging({ onInquiry }: { onInquiry: () => void }) {
   return <>
     <section className="ev-hero">
@@ -60,9 +105,7 @@ export function EVCharging({ onInquiry }: { onInquiry: () => void }) {
     </section>
     <section className="ev-products" aria-labelledby="ev-products-title">
       <h2 id="ev-products-title">Our Products</h2>
-      <div className="ev-grid">
-        {evProducts.map(p => <article key={p.title}><img src={'/ev/'+p.image} alt={p.title} width="1000" height="750" loading="lazy" /><h3>{p.title}</h3></article>)}
-      </div>
+      <EVProductGrid onInquiry={onInquiry}/>
     </section>
     <section className="ev-applications" aria-labelledby="ev-applications-title">
       <h2 id="ev-applications-title">Charging Applications</h2>

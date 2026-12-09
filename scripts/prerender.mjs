@@ -9,7 +9,7 @@ const pages = [
     name: 'RoscoreX',
     title: 'China Sourcing & On-the-Ground Business Support | RoscoreX',
     description: 'RoscoreX helps overseas businesses find suppliers in China, coordinate procurement and quality checks, and attend Chinese trade shows through a local representative.',
-    image: '/roscorex-og-image.png',
+    image: '/roscorex-og-image-v2.png',
     content: 'Your China Partner',
   },
   {

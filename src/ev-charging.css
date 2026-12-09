@@ -50,3 +50,6 @@
 
 /* Keep text legible on WhatsApp's bright green. */
 .ros-whatsapp-contact,.pallet-actions .ros-whatsapp-contact{color:#123c23}
+
+/* Align the EV inquiry actions on a shared baseline and keep the arrow inline. */
+.ev-inquiry-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.ev-inquiry-actions>.contact-button,.ev-inquiry .ev-inquiry-actions>.ros-whatsapp-contact{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:48px;width:auto;max-width:100%;padding:12px 16px;margin:0;font-family:Inter,sans-serif;font-size:14px;line-height:20px;font-weight:650;border-radius:7px;white-space:nowrap;gap:8px!important}.ev-inquiry-actions svg{display:block;flex-shrink:0}.ev-inquiry-actions>.contact-button svg{width:16px;height:16px}.ev-inquiry-actions>.ros-whatsapp-contact svg{width:20px;height:20px}@media(max-width:480px){.ev-inquiry-actions{align-items:stretch}.ev-inquiry-actions>.contact-button,.ev-inquiry .ev-inquiry-actions>.ros-whatsapp-contact{width:100%;white-space:normal;text-align:center}}

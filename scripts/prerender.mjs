@@ -105,7 +105,8 @@ function pageMetadata(page) {
 }
 
 await Promise.all(
-  ['/roscorex-logo.svg', '/pallet/hero-480.webp', '/pallet/hero-800.webp', ...pages.map(({ image }) => image)]
+  ['/roscorex-logo.svg', '/pallet/hero-480.webp', '/pallet/hero-800.webp',
+    '/ev/hero-panorama-480.webp', '/ev/hero-panorama-800.webp', '/ev/ac.webp', ...pages.map(({ image }) => image)]
     .map((asset) => access(join('dist', asset.slice(1)))),
 );
 

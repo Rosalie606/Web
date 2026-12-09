@@ -6,6 +6,7 @@ const origin = 'https://roscorex.com';
 const pages = [
   {
     path: '/',
+    name: 'RoscoreX',
     title: 'China Sourcing & On-the-Ground Business Support | RoscoreX',
     description: 'RoscoreX helps overseas businesses find suppliers in China, coordinate procurement and quality checks, and attend Chinese trade shows through a local representative.',
     image: '/city-hero.webp',
@@ -13,16 +14,18 @@ const pages = [
   },
   {
     path: '/ev-charging/',
+    name: 'EV Charging',
     title: 'EV Charging Equipment, Cables & Adapters | RoscoreX',
-    description: 'Explore AC, DC and portable EV chargers, charging cables and adapters. Review product specifications and discuss your project with RoscoreX.',
+    description: 'Source EV charging equipment from China with RoscoreX. Explore AC, DC and portable chargers, charging connectors, cables and adapters.',
     image: '/ev/hero-panorama-v2.webp',
     content: 'EV Charging Equipment',
     faqCount: 36,
   },
   {
     path: '/mdi-molded-pallet/',
+    name: 'MDI Molded Pallets',
     title: 'MDI Molded Wood Pallets for Industrial Logistics | RoscoreX',
-    description: 'Compare MDI-bonded molded wood pallet models, dimensions and weights. View product demonstrations and request a quotation for your logistics needs.',
+    description: 'Source MDI molded wood pallets from China with RoscoreX. Compare model dimensions and weights, watch product demonstrations and request a quote.',
     image: '/pallet/hero.webp',
     content: 'MDI Molded Pallets',
     faqCount: 10,
@@ -33,20 +36,58 @@ function escapeAttribute(value) {
   return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
 
+function structuredData(page, url) {
+  const home = origin + '/';
+  const organizationId = home + '#organization';
+  const websiteId = home + '#website';
+  const isHome = page.path === '/';
+  const breadcrumbId = url + '#breadcrumb';
+  const graph = [{
+    '@type': 'WebPage',
+    '@id': url + '#webpage',
+    url,
+    name: page.name,
+    description: page.description,
+    inLanguage: 'en',
+    isPartOf: { '@id': websiteId },
+    ...(isHome ? { about: { '@id': organizationId } } : { breadcrumb: { '@id': breadcrumbId } }),
+  }];
+
+  if (isHome) {
+    graph.push({
+      '@type': 'Organization',
+      '@id': organizationId,
+      name: page.name,
+      url: home,
+      email: 'info@roscorex.com',
+      description: page.description,
+    }, {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      name: page.name,
+      url: home,
+      inLanguage: 'en',
+      publisher: { '@id': organizationId },
+    });
+  } else {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': breadcrumbId,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: home },
+        { '@type': 'ListItem', position: 2, name: page.name, item: url },
+      ],
+    });
+  }
+
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
+}
+
 function pageMetadata(page) {
   const title = escapeAttribute(page.title);
   const description = escapeAttribute(page.description);
   const url = origin + page.path;
   const image = origin + page.image;
-  const organization = page.path === '/' ? JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    '@id': origin + '/#organization',
-    name: 'RoscoreX',
-    url: origin + '/',
-    email: 'info@roscorex.com',
-    description: page.description,
-  }).replaceAll('<', '\\u003c') : null;
   return [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}">`,
@@ -59,8 +100,8 @@ function pageMetadata(page) {
     `<meta property="og:image" content="${image}">`,
     '<meta name="twitter:card" content="summary_large_image">',
     `<meta name="twitter:image" content="${image}">`,
-    organization && `<script type="application/ld+json">${organization}</script>`,
-  ].filter(Boolean).join('\n    ');
+    `<script type="application/ld+json">${structuredData(page, url)}</script>`,
+  ].join('\n    ');
 }
 
 await Promise.all(

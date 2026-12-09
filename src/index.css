@@ -139,6 +139,8 @@ blockquote cite { color: #d17d19; font-style: normal; font-size: 11px; }
 .contact-strip { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 42px 30px; background: #25332f; color: #fff; }.contact-strip h2 { font-size: 26px; letter-spacing: -1px; margin: 0; }.contact-strip .section-kicker { color: #f3ad4e; }.contact-button.large { padding: 13px 18px; font-size: 12px; }
 footer { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-start; padding: 20px 30px; color: #878c89; font-size: 11px; line-height: 1.6; gap: 20px; }
 .footer-left, .footer-right { display: flex; flex-direction: column; gap: 4px; }
+.footer-products { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 4px; }
+.footer-products a:hover, .footer-products a:focus-visible { text-decoration: underline; }
 .footer-right { text-align: right; align-items: flex-end; }
 .footer-copy { font-weight: 700; color: #6a716c; }
 .footer-address { max-width: 360px; }

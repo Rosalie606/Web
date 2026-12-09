@@ -3,15 +3,10 @@ import { EVCharging, evProducts } from './EVCharging';
 import './ev-charging.css';
 import { PalletPage, ProductPromotions, palletProducts } from './PalletPage';
 import './pallet.css';
-const isPalletPage = /^\/mdi-molded-pallet\/?$/.test(window.location.pathname);
-
-const isEVPage = /^\/ev-charging\/?$/.test(window.location.pathname);
 import {
   ArrowRight,
   Check,
-  ChevronDown,
   Factory,
-  Globe2,
   Mail,
   Menu,
   Search,
@@ -60,14 +55,9 @@ const paths: PathCard[] = [
   },
 ];
 
-const proofPoints = [
-  { icon: Users, title: '26 Years on the Ground', text: 'Hands-on experience in foreign-invested manufacturing and operations across China.' },
-  { icon: ShieldCheck, title: 'On-the-Ground Execution', text: 'We represent your eyes, ears and feet in China—resolving issues and driving results.' },
-  { icon: Globe2, title: 'Internationally Minded', text: 'Fluent in cross-cultural business communication. English, 中文, 日本語.' },
-  { icon: Check, title: 'Practical & Transparent', text: 'Clear communication, honest advice, and practical solutions you can rely on.' },
-];
-
-function App() {
+function App({ pathname }: { pathname: string }) {
+  const isPalletPage = /^\/mdi-molded-pallet\/?$/.test(pathname);
+  const isEVPage = /^\/ev-charging\/?$/.test(pathname);
   const [palletInquiryType, setPalletInquiryType] = useState("Quotation");
   const [menuOpen, setMenuOpen] = useState(false);
   const [message, setMessage] = useState('');
@@ -135,10 +125,12 @@ function App() {
         <a className="brand" href={isEVPage || isPalletPage ? "/" : "#top"} aria-label="RoscoreX home">
           <img className="brand-image" src="/roscorex-logo.svg" alt="RoscoreX — Your China Partner on the Ground" />
         </a>
-        <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">
+        <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen} aria-controls="site-navigation">
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
-        <nav className={menuOpen ? 'main-nav open' : 'main-nav'}>
+        <nav id="site-navigation" aria-label="Main navigation" className={menuOpen ? 'main-nav open' : 'main-nav'}>
+          <a href="/ev-charging/" aria-current={isEVPage ? 'page' : undefined}>EV Charging</a>
+          <a href="/mdi-molded-pallet/" aria-current={isPalletPage ? 'page' : undefined}>MDI Molded Pallets</a>
           <a className="contact-button" href="mailto:info@roscorex.com" onClick={() => setMenuOpen(false)}><Mail size={14} /> Contact Us</a>
         </nav>
       </header>
@@ -160,7 +152,7 @@ function App() {
               <div className="card-bg" aria-hidden="true" />
               <div className="card-header">
                 <div className="path-icon"><Icon size={30} strokeWidth={2} /></div>
-                <h2 className="path-title" style={{ wordSpacing: '0.2em' }}>{title.split('\n').map((line) => <span style={{ display: 'block' }}>{line}</span>)}</h2>
+                <h2 className="path-title" style={{ wordSpacing: '0.2em' }}>{title.split('\n').map((line) => <span key={line} style={{ display: 'block' }}>{line}</span>)}</h2>
               </div>
               <div className="card-body">
                 <p>{description}</p>
@@ -329,6 +321,10 @@ function App() {
       </main>
       <footer>
         <div className="footer-left">
+          <nav className="footer-products" aria-label="Products">
+            <a href="/ev-charging/">EV Charging</a>
+            <a href="/mdi-molded-pallet/">MDI Molded Pallets</a>
+          </nav>
           <span className="footer-copy">© 2026 RoscoreX</span>
           <span className="footer-address">Room 1006, Block A, Eigao Digital Plaza, Jiaxing, Zhejiang Province, China</span>
         </div>

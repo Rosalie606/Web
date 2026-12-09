@@ -99,12 +99,13 @@ export function EVCharging({ onInquiry }: { onInquiry: () => void }) {
   return <>
     <section className="ev-hero">
       <p className="section-kicker"><a href="/">HOME</a> / EV CHARGING</p>
-      <h1>The Right Charging Products for Your Needs.</h1>
+      <h1>EV Charging Equipment</h1>
       <p className="ev-subtitle">Your trusted partner for EV charging products from China.</p>
       <img src="/ev/hero-panorama-v2.webp" alt="Illustrative electric vehicle and EV charging equipment range" width="1672" height="621" fetchPriority="high" /><p className="ev-hero-illustration">Illustrative product visualization.</p>
     </section>
     <section className="ev-products" aria-labelledby="ev-products-title">
       <h2 id="ev-products-title">Our Products</h2>
+      <p>Compare nominal {acSpecifications[0][0]} to {acSpecifications[acSpecifications.length - 1][0]} AC and portable chargers, {dcSpecifications[0].range} integrated DC stations, and charging cables and adapters. Confirm power supply, connectors and compatibility for each model and destination market.</p>
       <EVProductGrid onInquiry={onInquiry}/>
     </section>
     <section className="ev-applications" aria-labelledby="ev-applications-title">
